@@ -76,10 +76,10 @@ export default function Hero() {
             opacity: animate ? 1 : 0,
             transition: 'transform 1s ease-out, opacity 1s ease-out',
             textAlign: 'center',
-            mt: { xs: 4, md: '150px' },
+            mt: { xs: 4, md: '100px' },
             position: 'relative',
-            width: { xs: '100%', sm: 400, md: 800 },
-            height: { xs: 250, sm: 300, md: 600 },
+            width: { xs: '100%', sm: 400, md: 500 },
+            height: { xs: 250, sm: 300, md: 400 },
           }}
         >
           <Image
