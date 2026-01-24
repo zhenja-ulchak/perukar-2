@@ -1,0 +1,95 @@
+'use client'
+
+import { Box, Container, Typography } from '@mui/material'
+import { useEffect, useState } from 'react'
+
+export default function Hero() {
+  const [animate, setAnimate] = useState(false)
+
+  useEffect(() => {
+    setAnimate(true)
+  }, [])
+
+  return (
+    <Box
+      sx={{
+        minHeight: '100vh',
+        backgroundImage: 'url(first.jpg)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        display: 'flex',
+        alignItems: 'center',
+        position: 'relative',
+        color: 'white',
+      }}
+    >
+      {/* overlay */}
+      <Box
+        sx={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          backgroundColor: 'rgba(0, 0, 0, 0.63)',
+          zIndex: 1,
+        }}
+      />
+
+      <Container
+        maxWidth="xl"
+        sx={{
+          position: 'relative',
+          zIndex: 2,
+          display: 'flex',
+          flexDirection: { xs: 'column', md: 'row' }, // вертикально на мобільних
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          py: { xs: 4, md: 6 },
+          gap: { xs: 4, md: 0 }, // відступ між блоками на мобільних
+        }}
+      >
+        {/* Лівий блок тексту */}
+        <Box
+          sx={{
+            transform: animate ? 'translateX(0)' : 'translateX(-100%)',
+            transition: 'transform 1s ease-out',
+            mt: { xs: 0, md: '-150px' }, // мобільні без підйому
+            maxWidth: { xs: '100%', md: 600 },
+            textAlign: { xs: 'center', md: 'left' }, // центрований текст на мобільних
+          }}
+        >
+          <Typography variant="h3" gutterBottom mb={3}>
+            Професійні стрижки та укладки
+          </Typography>
+          <Typography variant="h6">
+            Наші майстри підберуть ідеальний стиль саме для вас. Класичні та модні стрижки, фарбування та догляд за волоссям з використанням професійних засобів.
+          </Typography>
+        </Box>
+
+        {/* Правий блок з картинкою */}
+        <Box
+          sx={{
+            transform: animate ? 'translateX(0)' : 'translateX(100%)',
+            transition: 'transform 1s ease-out',
+            textAlign: 'center',
+            mt: { xs: 4, md: '150px' }, // відступ між блоками на мобільних
+          }}
+        >
+          <Box
+            component="img"
+            src="5.jpg"
+            alt="Haircut right"
+            sx={{
+              width: { xs: '100%', sm: 400, md: 800 },
+              height: { xs: 'auto', sm: 300, md: 600 },
+              borderRadius: 3,
+              objectFit: 'cover',
+              boxShadow: 3,
+            }}
+          />
+        </Box>
+      </Container>
+    </Box>
+  )
+}
