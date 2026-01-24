@@ -1,4 +1,4 @@
-'use client'
+
 
 import { Box, Typography, Grid, Paper } from '@mui/material'
 
@@ -22,9 +22,6 @@ export default function Pricing() {
         backgroundPosition: 'center',
       }}
     >
-      <Typography variant="h4" align="center" mb={6}>
-        Ціни
-      </Typography>
 
       <Grid container spacing={4} justifyContent="center">
         {pricingOptions.map((option, index) => (

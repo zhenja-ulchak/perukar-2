@@ -1,4 +1,4 @@
-'use client'
+
 
 import { Container, Typography, Box } from '@mui/material'
 import Grid from '@mui/material/Grid'
@@ -23,8 +23,9 @@ const benefits2 = [
 
 export default function Benefits() {
   return (
-    <Container maxWidth="lg" id="benefits">
-      <Typography variant="h4" align="center" mb={6} mt={8}>
+    <>
+
+      <Typography variant="h4" align="center" mb={6} mt={8} id = "benefits">
         Чому саме ми
       </Typography>
 
@@ -83,6 +84,7 @@ export default function Benefits() {
           </Grid>
         ))}
       </Grid>
-    </Container>
+
+    </>
   )
 }

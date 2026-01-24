@@ -1,4 +1,3 @@
-'use client'
 
 import { Box, Container, Typography, Stack, Button } from '@mui/material'
 import LocalPhoneIcon from '@mui/icons-material/LocalPhone'

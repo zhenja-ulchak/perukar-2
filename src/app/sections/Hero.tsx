@@ -1,6 +1,7 @@
 'use client'
 
 import { Box, Container, Typography } from '@mui/material'
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
 export default function Hero() {
@@ -42,21 +43,22 @@ export default function Hero() {
           position: 'relative',
           zIndex: 2,
           display: 'flex',
-          flexDirection: { xs: 'column', md: 'row' }, // вертикально на мобільних
+          flexDirection: { xs: 'column', md: 'row' },
           justifyContent: 'space-between',
           alignItems: 'center',
           py: { xs: 4, md: 6 },
-          gap: { xs: 4, md: 0 }, // відступ між блоками на мобільних
+          gap: { xs: 4, md: 0 },
         }}
       >
         {/* Лівий блок тексту */}
         <Box
           sx={{
             transform: animate ? 'translateX(0)' : 'translateX(-100%)',
-            transition: 'transform 1s ease-out',
-            mt: { xs: 0, md: '-150px' }, // мобільні без підйому
+            opacity: animate ? 1 : 0,
+            transition: 'transform 1s ease-out, opacity 1s ease-out',
+            mt: { xs: 0, md: '-150px' },
             maxWidth: { xs: '100%', md: 600 },
-            textAlign: { xs: 'center', md: 'left' }, // центрований текст на мобільних
+            textAlign: { xs: 'center', md: 'left' },
           }}
         >
           <Typography variant="h3" gutterBottom mb={3}>
@@ -71,22 +73,21 @@ export default function Hero() {
         <Box
           sx={{
             transform: animate ? 'translateX(0)' : 'translateX(100%)',
-            transition: 'transform 1s ease-out',
+            opacity: animate ? 1 : 0,
+            transition: 'transform 1s ease-out, opacity 1s ease-out',
             textAlign: 'center',
-            mt: { xs: 4, md: '150px' }, // відступ між блоками на мобільних
+            mt: { xs: 4, md: '150px' },
+            position: 'relative',
+            width: { xs: '100%', sm: 400, md: 800 },
+            height: { xs: 250, sm: 300, md: 600 },
           }}
         >
-          <Box
-            component="img"
-            src="5.jpg"
+          <Image
+            src="/5.jpg"
             alt="Haircut right"
-            sx={{
-              width: { xs: '100%', sm: 400, md: 800 },
-              height: { xs: 'auto', sm: 300, md: 600 },
-              borderRadius: 3,
-              objectFit: 'cover',
-              boxShadow: 3,
-            }}
+            fill
+            style={{ objectFit: 'cover', borderRadius: '12px' }}
+            priority // перший екран завантажується одразу
           />
         </Box>
       </Container>
