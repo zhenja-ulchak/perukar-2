@@ -60,26 +60,26 @@ export const portfolioContent = {
         { src: '/11.jpg', height: 500 },
       ],
     },
-    {
-      columns: { xs: 1, sm: 2, md: 3 },
-      images: [
-        { src: '/5.jpg', height: 500 },
-        { src: '/7.jpg', height: 500 },
-        { src: '/11.jpg', height: 500 },
-        { src: '/4.jpg', height: 500 },
-        { src: '/8.jpg', height: 500 },
-        { src: '/9.jpg', height: 500 },
-      ],
-    },
-    {
-      columns: { xs: 1, sm: 2, md: 4 },
-      images: [
-        { src: '/5.jpg', height: 500 },
-        { src: '/7.jpg', height: 500 },
-        { src: '/8.jpg', height: 500 },
-        { src: '/9.jpg', height: 500 },
-      ],
-    },
+    // {
+    //   columns: { xs: 1, sm: 2, md: 3 },
+    //   images: [
+    //     { src: '/5.jpg', height: 500 },
+    //     { src: '/7.jpg', height: 500 },
+    //     { src: '/11.jpg', height: 500 },
+    //     { src: '/4.jpg', height: 500 },
+    //     { src: '/8.jpg', height: 500 },
+    //     { src: '/9.jpg', height: 500 },
+    //   ],
+    // },
+    // {
+    //   columns: { xs: 1, sm: 2, md: 4 },
+    //   images: [
+    //     { src: '/5.jpg', height: 500 },
+    //     { src: '/7.jpg', height: 500 },
+    //     { src: '/8.jpg', height: 500 },
+    //     { src: '/9.jpg', height: 500 },
+    //   ],
+    // },
   ],
 }
 
