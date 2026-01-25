@@ -4,7 +4,24 @@ import { Box, Container, Typography } from '@mui/material'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
-export default function Hero() {
+
+
+type HeroContent = {
+  title: string
+  description: string
+  backgroundImage: string
+  image: {
+    src: string
+    alt: string
+  }
+}
+
+type HeroProps = {
+  content: HeroContent
+}
+
+
+export default function Hero({ content }: HeroProps) {
   const [animate, setAnimate] = useState(false)
 
   useEffect(() => {
@@ -15,7 +32,7 @@ export default function Hero() {
     <Box
       sx={{
         minHeight: '100vh',
-        backgroundImage: 'url(first.jpg)',
+        backgroundImage: `url(${content.backgroundImage})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         display: 'flex',
@@ -28,10 +45,7 @@ export default function Hero() {
       <Box
         sx={{
           position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
+          inset: 0,
           backgroundColor: 'rgba(0, 0, 0, 0.63)',
           zIndex: 1,
         }}
@@ -50,7 +64,7 @@ export default function Hero() {
           gap: { xs: 4, md: 0 },
         }}
       >
-        {/* Лівий блок тексту */}
+        {/* Лівий блок */}
         <Box
           sx={{
             transform: animate ? 'translateX(0)' : 'translateX(-100%)',
@@ -62,20 +76,20 @@ export default function Hero() {
           }}
         >
           <Typography variant="h3" gutterBottom mb={3}>
-            Професійні стрижки та укладки
+            {content.title}
           </Typography>
+
           <Typography variant="h6">
-            Наші майстри підберуть ідеальний стиль саме для вас. Класичні та модні стрижки, фарбування та догляд за волоссям з використанням професійних засобів.
+            {content.description}
           </Typography>
         </Box>
 
-        {/* Правий блок з картинкою */}
+        {/* Правий блок */}
         <Box
           sx={{
             transform: animate ? 'translateX(0)' : 'translateX(100%)',
             opacity: animate ? 1 : 0,
             transition: 'transform 1s ease-out, opacity 1s ease-out',
-            textAlign: 'center',
             mt: { xs: 4, md: '150px' },
             position: 'relative',
             width: { xs: '100%', sm: 400, md: 800 },
@@ -83,11 +97,11 @@ export default function Hero() {
           }}
         >
           <Image
-            src="/5.jpg"
-            alt="Haircut right"
+            src={content.image.src}
+            alt={content.image.alt}
             fill
             style={{ objectFit: 'cover', borderRadius: '12px' }}
-            priority // перший екран завантажується одразу
+            priority
           />
         </Box>
       </Container>

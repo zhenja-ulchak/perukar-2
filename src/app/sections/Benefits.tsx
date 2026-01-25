@@ -2,26 +2,21 @@
 
 import { Container, Typography, Box } from '@mui/material'
 import Grid from '@mui/material/Grid'
-import ContentCutIcon from '@mui/icons-material/ContentCut'
-import SpaIcon from '@mui/icons-material/Spa'
-import EmojiPeopleIcon from '@mui/icons-material/EmojiPeople'
-import FaceRetouchingNaturalIcon from '@mui/icons-material/FaceRetouchingNatural'
-import SupportAgentIcon from '@mui/icons-material/SupportAgent'
-import LocalFloristIcon from '@mui/icons-material/LocalFlorist'
 
-const benefits = [
-  { icon: <ContentCutIcon sx={{ fontSize: 60, color: '#d32f2f' }} />, title: 'Стрижки', description: 'Модні та класичні стрижки для будь-якого стилю.' },
-  { icon: <SpaIcon sx={{ fontSize: 60, color: '#d32f2f' }} />, title: 'Догляд за волоссям', description: 'Живлення та відновлення волосся професійними засобами.' },
-  { icon: <EmojiPeopleIcon sx={{ fontSize: 60, color: '#d32f2f' }} />, title: 'Індивідуальний підхід', description: 'Професіонали підберуть ідеальний стиль саме для вас.' },
-]
 
-const benefits2 = [
-  { icon: <FaceRetouchingNaturalIcon sx={{ fontSize: 80, color: '#d32f2f' }} />, title: 'Фарбування', description: 'Яскраві та натуральні кольори для будь-якого типу волосся.' },
-  { icon: <SupportAgentIcon sx={{ fontSize: 80, color: '#d32f2f' }} />, title: 'Консультації', description: 'Допомога у виборі стрижки та догляду за волоссям.' },
-  { icon: <LocalFloristIcon sx={{ fontSize: 80, color: '#d32f2f' }} />, title: 'Стиль & краса', description: 'Завжди свіжі ідеї для вашого образу.' },
-]
 
-export default function Benefits() {
+type Benefit = {
+  icon: React.ReactNode
+  title: string
+  description: string
+}
+
+type  BenefitProps = {
+  benefits: Benefit[]
+  benefits2: Benefit[]
+}
+
+export default function Benefits({ benefits, benefits2 }: BenefitProps) {
   return (
     <>
 
