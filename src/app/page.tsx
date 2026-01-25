@@ -5,6 +5,8 @@ import FAQ from './sections/FAQ'
 import CTA from './sections/CTA'
 import PortfolioGallery from './sections/PortfolioGallery'
 import FeedbackSection from './sections/FeedbackSection'
+import HaircutBenefitsBlock from './sections/HaircutBenefitsBlock'
+
 import {
   heroContent,
   benefits,
@@ -23,6 +25,7 @@ export default function Page() {
       <Benefits benefits={benefits} benefits2={benefits2} />
       <PortfolioGallery content={portfolioContent} />
       <Pricing content={pricingContent} />
+      <HaircutBenefitsBlock/>
       <FAQ content={faqContent} />
       <FeedbackSection />
       <CTA content={ctaContent} />
