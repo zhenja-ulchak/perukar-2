@@ -22,6 +22,8 @@ type CTAProps = {
 
 export default function CTA({ content }: CTAProps) {
   return (
+ <Container sx={{ py: 10 }}>
+
     <Box
       id="contact"
       sx={{
@@ -92,5 +94,6 @@ export default function CTA({ content }: CTAProps) {
         </Box>
       </Stack>
     </Box>
+    </Container>
   )
 }

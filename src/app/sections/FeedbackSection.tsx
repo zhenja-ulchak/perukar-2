@@ -15,14 +15,24 @@ export default function FeedbackSection() {
   return (
     <Box
       sx={{
-        minHeight: '100vh',
+        minHeight: '40vh',
         display: 'flex',
         alignItems: 'center',
-        background: 'linear-gradient(135deg, #0f172a, #020617)',
+        justifyContent: 'center', // центр по горизонталі
+        backgroundImage: "url(/black.webp)",
+        backgroundSize: 'cover',       // картинка покриває весь блок
+        backgroundPosition: 'center',  // центр картинки
+        backgroundRepeat: 'no-repeat',
+
       }}
     >
       <Container maxWidth="lg">
-        <Grid container spacing={6} alignItems="center">
+        <Grid
+          container
+          spacing={6}
+          alignItems="center"
+          justifyContent="center" // центр контенту
+        >
           {/* LEFT — animation */}
           <Grid >
             <Box
@@ -33,6 +43,9 @@ export default function FeedbackSection() {
               sx={{
                 position: 'relative',
                 height: 320,
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
               }}
             >
               {/* Circle 1 */}
@@ -44,8 +57,7 @@ export default function FeedbackSection() {
                   width: 180,
                   height: 180,
                   borderRadius: '50%',
-                  background:
-                    'linear-gradient(135deg, #6366f1, #22d3ee)',
+                
                   position: 'absolute',
                   top: 40,
                   left: 60,
@@ -62,8 +74,7 @@ export default function FeedbackSection() {
                   width: 120,
                   height: 120,
                   borderRadius: '50%',
-                  background:
-                    'linear-gradient(135deg, #ec4899, #f97316)',
+                
                   position: 'absolute',
                   bottom: 40,
                   right: 40,
@@ -72,8 +83,8 @@ export default function FeedbackSection() {
               />
 
               <Typography
-                variant="h4"
-                sx={{ color: '#fff', position: 'relative', zIndex: 1 }}
+                variant="h3"
+                sx={{ color: 'text.primary', position: 'relative', zIndex: 1, textAlign: 'center' }}
               >
                 Маєш питання?
                 <br />
@@ -89,10 +100,11 @@ export default function FeedbackSection() {
               sx={{
                 p: 4,
                 borderRadius: 3,
-                background: '#020617',
+                width: 600, // фіксована ширина форми
+                maxWidth: '100%', // для адаптивності на маленьких екранах
               }}
             >
-              <Typography variant="h5" mb={3} color="white">
+              <Typography variant="h5" mb={3} textAlign="center">
                 Форма зворотного звʼязку
               </Typography>
 
@@ -101,7 +113,6 @@ export default function FeedbackSection() {
                   label="Імʼя"
                   variant="outlined"
                   fullWidth
-                  InputLabelProps={{ style: { color: '#c7d2fe' } }}
                 />
 
                 <TextField
@@ -109,7 +120,6 @@ export default function FeedbackSection() {
                   type="email"
                   variant="outlined"
                   fullWidth
-                  InputLabelProps={{ style: { color: '#c7d2fe' } }}
                 />
 
                 <TextField
@@ -118,7 +128,6 @@ export default function FeedbackSection() {
                   rows={4}
                   variant="outlined"
                   fullWidth
-                  InputLabelProps={{ style: { color: '#c7d2fe' } }}
                 />
 
                 <Button
@@ -126,8 +135,7 @@ export default function FeedbackSection() {
                   size="large"
                   sx={{
                     mt: 2,
-                    background:
-                      'linear-gradient(135deg, #6366f1, #22d3ee)',
+                    alignSelf: 'center', // кнопка по центру
                   }}
                 >
                   Надіслати

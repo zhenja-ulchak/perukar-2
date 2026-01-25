@@ -53,7 +53,8 @@ const RenderMasonry = React.memo(
 
 export default function PortfolioMasonry({ content }: PortfolioProps) {
   return (
-    <Container sx={{ py: 10 }}>
+    // <Container sx={{ py: 10 }}>
+<>
       <Typography variant="h4" align="center" mb={6}>
         {content.title}
       </Typography>
@@ -64,6 +65,7 @@ export default function PortfolioMasonry({ content }: PortfolioProps) {
           {index < content.sections.length - 1 && <Box sx={{ my: 2 }} />}
         </React.Fragment>
       ))}
-    </Container>
+</>
+    // </Container>
   )
 }

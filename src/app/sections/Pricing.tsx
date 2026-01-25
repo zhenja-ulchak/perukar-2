@@ -1,4 +1,4 @@
-import { Box, Typography, Grid, Paper } from '@mui/material'
+import { Box, Typography, Grid, Paper, Container } from '@mui/material'
 
 type PricingOption = {
   title: string
@@ -17,6 +17,7 @@ type PricingProps = {
 
 export default function Pricing({ content }: PricingProps) {
   return (
+    <Container>
     <Box
       id="pricing"
       sx={{
@@ -37,7 +38,8 @@ export default function Pricing({ content }: PricingProps) {
                 boxShadow: 3,
                 minHeight: { xs: 200, sm: 220 },
                 width: '100%',
-                maxWidth: 400,
+                maxWidth: 450,
+                minWidth: 400,
                 mx: 'auto',
               }}
             >
@@ -51,5 +53,6 @@ export default function Pricing({ content }: PricingProps) {
         ))}
       </Grid>
     </Box>
+    </Container>
   )
 }
