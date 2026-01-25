@@ -1,12 +1,14 @@
 
 
-import { Container, Typography, Box } from '@mui/material'
+import { Container, Typography, Box, SvgIconTypeMap } from '@mui/material'
 import Grid from '@mui/material/Grid'
+import { OverridableComponent } from '@mui/material/OverridableComponent'
 
 
 
 type Benefit = {
-  icon: React.ReactNode
+  icon: OverridableComponent<SvgIconTypeMap<{}, "svg">>
+  iconProps?: any
   title: string
   description: string
 }
@@ -40,7 +42,7 @@ export default function Benefits({ benefits, benefits2 }: BenefitProps) {
                 '&:hover': { transform: 'translateY(-10px)' },
               }}
             >
-              <Box sx={{ mb: 2 }}>{item.icon}</Box>
+              <Box sx={{ mb: 2 }}> <item.icon {...item.iconProps} /></Box>
               <Typography variant="h6" gutterBottom>
                 {item.title}
               </Typography>
@@ -68,7 +70,7 @@ export default function Benefits({ benefits, benefits2 }: BenefitProps) {
                 '&:hover': { transform: 'translateY(-10px)' },
               }}
             >
-              <Box sx={{ mb: 2 }}>{item.icon}</Box>
+              <Box sx={{ mb: 2 }}> <item.icon {...item.iconProps} /></Box>
               <Typography variant="h6" gutterBottom>
                 {item.title}
               </Typography>
