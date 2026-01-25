@@ -4,7 +4,24 @@ import { Box, Container, Typography } from '@mui/material'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
-export default function Hero() {
+
+
+type HeroContent = {
+  title: string
+  description: string
+  backgroundImage: string
+  image: {
+    src: string
+    alt: string
+  }
+}
+
+type HeroProps = {
+  content: HeroContent
+}
+
+
+export default function Hero({ content }: HeroProps) {
   const [animate, setAnimate] = useState(false)
 
   useEffect(() => {
@@ -12,85 +29,137 @@ export default function Hero() {
   }, [])
 
   return (
-    <Box
-      sx={{
-        minHeight: '100vh',
-        backgroundImage: 'url(first.jpg)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        display: 'flex',
-        alignItems: 'center',
-        position: 'relative',
-        color: 'white',
-      }}
-    >
-      {/* overlay */}
+    <>
+
+
       <Box
         sx={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          backgroundColor: 'rgba(0, 0, 0, 0.63)',
-          zIndex: 1,
-        }}
-      />
+          minHeight: '97vh',
+          backgroundImage: `url(${content.backgroundImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
 
-      <Container
-        maxWidth="xl"
-        sx={{
-          position: 'relative',
-          zIndex: 2,
-          display: 'flex',
-          flexDirection: { xs: 'column', md: 'row' },
-          justifyContent: 'space-between',
           alignItems: 'center',
-          py: { xs: 4, md: 6 },
-          gap: { xs: 4, md: 0 },
+          position: 'relative',
+          color: 'white',
         }}
       >
-        {/* Лівий блок тексту */}
-        <Box
-          sx={{
-            transform: animate ? 'translateX(0)' : 'translateX(-100%)',
-            opacity: animate ? 1 : 0,
-            transition: 'transform 1s ease-out, opacity 1s ease-out',
-            mt: { xs: 0, md: '-150px' },
-            maxWidth: { xs: '100%', md: 600 },
-            textAlign: { xs: 'center', md: 'left' },
-          }}
-        >
-          <Typography variant="h3" gutterBottom mb={3}>
-            Професійні стрижки та укладки
-          </Typography>
-          <Typography variant="h6">
-            Наші майстри підберуть ідеальний стиль саме для вас. Класичні та модні стрижки, фарбування та догляд за волоссям з використанням професійних засобів.
-          </Typography>
-        </Box>
 
-        {/* Правий блок з картинкою */}
+
+
+
+
+
+
         <Box
           sx={{
-            transform: animate ? 'translateX(0)' : 'translateX(100%)',
-            opacity: animate ? 1 : 0,
-            transition: 'transform 1s ease-out, opacity 1s ease-out',
+            position: 'absolute',
+            inset: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.63)',
+            zIndex: 1,
+          }}
+        />
+
+        <Typography
+          sx={{
             textAlign: 'center',
+            zIndex: 2,           // по центру
+            // color: '#ffffff', // біло-сірий
+            // textShadow: '2px 2px 4px rgba(202, 202, 202, 0.86)', // тінь
+          }}
+          variant="h3"
+          fontWeight={900}
+          pt={10}
+          pb={30}
+     
+        >
+          {content.title}
+        </Typography>
+
+        <Container
+          maxWidth="xl"
+          sx={{
+            position: 'relative',
+            zIndex: 2,
+            display: 'flex',
+            flexDirection: { xs: 'column', md: 'row' },
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            py: { xs: 4, md: 6 },
+            gap: { xs: 4, md: 0 },
             mt: { xs: 4, md: '100px' },
             position: 'relative',
             width: { xs: '100%', sm: 400, md: 500 },
             height: { xs: 250, sm: 300, md: 400 },
           }}
         >
-          <Image
-            src="/5.jpg"
-            alt="Haircut right"
-            fill
-            style={{ objectFit: 'cover', borderRadius: '12px' }}
-            priority // перший екран завантажується одразу
-          />
-        </Box>
-      </Container>
-    </Box>
+
+
+          {/* Лівий блок */}
+          <Box
+            sx={{
+              transform: animate ? 'translateX(0)' : 'translateX(-100%)',
+              opacity: animate ? 1 : 0,
+              transition: 'transform 1s ease-out, opacity 1s ease-out',
+              mt: { xs: 0, md: '-150px' },
+              maxWidth: { xs: '100%', md: 700 },
+              textAlign: { xs: 'center', md: 'left' },
+              borderRadius: '12px',
+              border: '4px solid #fafafa', // темно-сіра обвідка
+              boxShadow: '0 20px 40px rgba(199, 199, 199, 0.7)',
+              padding: "100px",
+              // hover ефект
+              '&:hover': {
+                transform: animate
+                  ? 'translateX(0) translateY(-10px)' // піднімаємо на 10px вгору
+                  : 'translateX(-100%) translateY(-10px)',
+                border: '6px solid #ffffff', // товстіша обвідка
+                boxShadow: '0 30px 60px rgba(199, 199, 199, 0.9)', // сильніша тінь
+              },
+            }}
+          >
+            <Typography variant="h3" fontWeight={900} gutterBottom mb={3}>
+              {content.title}
+            </Typography>
+
+            <Typography variant="h6">
+              {content.description}
+            </Typography>
+          </Box>
+
+          {/* Правий блок */}
+          <Box
+            sx={{
+              transform: animate ? 'translateX(0)' : 'translateX(100%)',
+              opacity: animate ? 1 : 0,
+              transition: 'transform 1s ease-out, opacity 1s ease-out',
+              mt: { xs: 4, md: '150px' },
+              position: 'relative',
+              width: { xs: '100%', sm: 400, md: 700 },
+              height: { xs: 250, sm: 300, md: 600 },
+              '&:hover': {
+                transform: animate
+                  ? 'translateX(0) translateY(-10px)' // піднімаємо на 10px вгору
+                  : 'translateX(-100%) translateY(-10px)',
+                border: '6px solid #ffffff', // товстіша обвідка
+                boxShadow: '0 30px 60px rgba(199, 199, 199, 0.9)', // сильніша тінь
+              },
+            }}
+          >
+            <Image
+              src={content.image.src}
+              alt={content.image.alt}
+              fill
+              style={{
+                objectFit: 'cover',
+                borderRadius: '12px',
+                border: '4px solid #fafafa', // темно-сіра обвідка
+                boxShadow: '0 20px 40px rgba(199, 199, 199, 0.7)', // велика темна тінь
+              }} priority
+            />
+          </Box>
+        </Container>
+      </Box>
+    </>
   )
 }

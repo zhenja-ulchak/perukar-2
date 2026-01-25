@@ -1,5 +1,3 @@
-
-
 import {
   Accordion,
   AccordionDetails,
@@ -10,28 +8,29 @@ import {
 } from '@mui/material'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 
-const faqItems = [
-  { question: 'Скільки часу займає чоловіча стрижка?', answer: 'Приблизно 20–30 хвилин, залежно від складності стилю.' },
-  { question: 'Скільки часу займає жіноча стрижка?', answer: 'Зазвичай 40–60 хвилин, враховуючи консультацію та укладку.' },
-  { question: 'Чи потрібна попередня запис?', answer: 'Рекомендуємо записатися заздалегідь, особливо у вихідні дні.' },
-  { question: 'Чи можна зробити дитячу стрижку?', answer: 'Так, ми працюємо з дітьми будь-якого віку у дружній атмосфері.' },
-  { question: 'Чи можна поєднати стрижку з фарбуванням?', answer: 'Так, ми пропонуємо комбіновані послуги: стрижка + фарбування.' },
-  { question: 'Чи використовуються професійні засоби для волосся?', answer: 'Так, ми використовуємо тільки сертифіковані та безпечні засоби.' },
-  { question: 'Чи можна зробити стрижку без укладки?', answer: 'Звичайно, можна замовити лише стрижку без додаткової укладки.' },
-  { question: 'Які стилі стрижок ви пропонуєте?', answer: 'Ми робимо класичні, модні та індивідуальні стрижки під ваш образ.' },
-  { question: 'Чи можна отримати консультацію щодо догляду за волоссям?', answer: 'Так, наші майстри дадуть рекомендації по догляду та засобам.' },
-  { question: 'Чи потрібен спеціальний догляд після фарбування?', answer: 'Так, ми рекомендуємо спеціальні маски та засоби для збереження кольору.' },
-]
+type FAQItem = {
+  question: string
+  answer: string
+}
 
-export default function FAQ() {
+type FAQContent = {
+  title: string
+  items: FAQItem[]
+}
+
+type FAQProps = {
+  content: FAQContent
+}
+
+export default function FAQ({ content }: FAQProps) {
   return (
-    <Container sx={{ py: 10 }}  id="faq">
+    <Container sx={{ py: 10 }} id="faq">
       <Typography variant="h4" align="center" mb={6} sx={{ fontWeight: 700 }}>
-        Питання та відповіді
+        {content.title}
       </Typography>
 
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        {faqItems.map((item, index) => (
+        {content.items.map((item, index) => (
           <Accordion
             key={index}
             sx={{
@@ -50,7 +49,6 @@ export default function FAQ() {
                 '& .MuiAccordionSummary-content': {
                   alignItems: 'center',
                 },
-          
                 px: 3,
                 py: 2,
               }}
@@ -59,6 +57,7 @@ export default function FAQ() {
                 {item.question}
               </Typography>
             </AccordionSummary>
+
             <AccordionDetails sx={{ px: 3, py: 2 }}>
               <Typography variant="body1" sx={{ lineHeight: 1.7 }}>
                 {item.answer}
