@@ -87,6 +87,10 @@ export default function Hero({ content }: HeroProps) {
             alignItems: 'center',
             py: { xs: 4, md: 6 },
             gap: { xs: 4, md: 0 },
+            mt: { xs: 4, md: '100px' },
+            position: 'relative',
+            width: { xs: '100%', sm: 400, md: 500 },
+            height: { xs: 250, sm: 300, md: 400 },
           }}
         >
 
