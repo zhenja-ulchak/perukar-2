@@ -1,10 +1,6 @@
-
-
 import { Container, Typography, Box, SvgIconTypeMap } from '@mui/material'
 import Grid from '@mui/material/Grid'
 import { OverridableComponent } from '@mui/material/OverridableComponent'
-
-
 
 type Benefit = {
   icon: OverridableComponent<SvgIconTypeMap<{}, "svg">>
@@ -13,7 +9,7 @@ type Benefit = {
   description: string
 }
 
-type  BenefitProps = {
+type BenefitProps = {
   benefits: Benefit[]
   benefits2: Benefit[]
 }
@@ -21,32 +17,63 @@ type  BenefitProps = {
 export default function Benefits({ benefits, benefits2 }: BenefitProps) {
   return (
     <>
-
-      <Typography variant="h4" align="center" mb={6} mt={8} id = "benefits">
+      <Typography
+        variant="h4"
+        align="center"
+       
+        mt={{ xs: 4, sm: 5, md: 6, lg: 8, xl: 10 }}
+        id="benefits"
+        sx={{
+         fontSize: { xs: '3rem', sm: '3rem', md: '4rem', lg: '4rem', xl: '5rem' },
+          textAlign: 'center',
+        mb: { xs: 6, sm: 8, md: 10, lg: 12, xl: 14 }
+        }}
+      >
         Чому саме ми
       </Typography>
 
-      <Grid container spacing={4} justifyContent="center">
+      <Grid container spacing={{ xs: 2, sm: 3, md: 4, lg: 4, xl: 5 }} justifyContent="center">
         {benefits.map((item, index) => (
           //@ts-ignore
-          <Grid item xs={12} sm={6} md={4} key={index}>
+          <Grid item size={{ xs: 12, sm: 6, md: 4, lg: 4, xl: 3 }} key={index}>
             <Box
               sx={{
-                p: 4,
+                p: { xs: 2, sm: 3, md: 4, lg: 4, xl: 5 },
                 textAlign: 'center',
                 borderRadius: 3,
+                border: '2px solid transparent',
                 boxShadow: 3,
-                minHeight: 220,
-                width: '100%', // замінює minWidth
-                transition: 'transform 0.3s',
-                '&:hover': { transform: 'translateY(-10px)' },
+                minHeight: { xs: 180, sm: 200, md: 220, lg: 240, xl: 260 },
+                width: '100%',
+                transition: 'all 0.3s ease-in-out',
+                cursor: 'pointer',
+                '&:hover': {
+                  transform: 'translateY(-10px)',
+                  border: '2px solid #ffffff', // світлий бордер при hover
+                  boxShadow: '0 25px 50px rgba(0,0,0,0.9)', // сильніша тінь
+                },
               }}
             >
-              <Box sx={{ mb: 2 }}> <item.icon {...item.iconProps} /></Box>
-              <Typography variant="h6" gutterBottom>
+              <Box sx={{ mb: { xs: 1, sm: 2, md: 2 } }}>
+                <item.icon {...item.iconProps} fontSize="large" />
+              </Box>
+              <Typography
+                variant="h6"
+                gutterBottom
+                sx={{
+                  fontSize: { xs: '1rem', sm: '1.1rem', md: '1.2rem', lg: '1.25rem', xl: '1.3rem' },
+                }}
+              >
                 {item.title}
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ wordBreak: 'break-word' }}>
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{
+                  wordBreak: 'break-word',
+                  fontSize: { xs: '0.8rem', sm: '0.9rem', md: '1rem', lg: '1.05rem', xl: '1.1rem' },
+                }}
+              >
                 {item.description}
               </Typography>
             </Box>
@@ -54,34 +81,59 @@ export default function Benefits({ benefits, benefits2 }: BenefitProps) {
         ))}
       </Grid>
 
-      <Grid container spacing={4} justifyContent="center" mt={2}>
+      <Grid
+        container
+        spacing={{ xs: 2, sm: 3, md: 4, lg: 4, xl: 5 }}
+        justifyContent="center"
+        mt={{ xs: 2, sm: 3, md: 4, lg: 5, xl: 6 }}
+      >
         {benefits2.map((item, index) => (
           //@ts-ignore
-          <Grid item xs={12} sm={6} md={4} key={index}>
+          <Grid item size={{ xs: 12, sm: 6, md: 4, lg: 4, xl: 3 }} key={index}>
             <Box
               sx={{
-                p: 4,
+                p: { xs: 2, sm: 3, md: 4, lg: 4, xl: 5 },
                 textAlign: 'center',
                 borderRadius: 3,
+                border: '2px solid transparent',
                 boxShadow: 3,
-                minHeight: 220,
+                minHeight: { xs: 180, sm: 200, md: 220, lg: 240, xl: 260 },
                 width: '100%',
-                transition: 'transform 0.3s',
-                '&:hover': { transform: 'translateY(-10px)' },
+                transition: 'all 0.3s ease-in-out',
+                cursor: 'pointer',
+                '&:hover': {
+                  transform: 'translateY(-10px)',
+                  border: '2px solid #ffffff',
+                  boxShadow: '0 25px 50px rgba(0,0,0,0.9)',
+                },
               }}
             >
-              <Box sx={{ mb: 2 }}> <item.icon {...item.iconProps} /></Box>
-              <Typography variant="h6" gutterBottom>
+              <Box sx={{ mb: { xs: 1, sm: 2, md: 2 } }}>
+                <item.icon {...item.iconProps} fontSize="large" />
+              </Box>
+              <Typography
+                variant="h6"
+                gutterBottom
+                sx={{
+                  fontSize: { xs: '1rem', sm: '1.1rem', md: '1.2rem', lg: '1.25rem', xl: '1.3rem' },
+                }}
+              >
                 {item.title}
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ wordBreak: 'break-word' }}>
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{
+                  wordBreak: 'break-word',
+                  fontSize: { xs: '0.8rem', sm: '0.9rem', md: '1rem', lg: '1.05rem', xl: '1.1rem' },
+                }}
+              >
                 {item.description}
               </Typography>
             </Box>
           </Grid>
         ))}
       </Grid>
-
     </>
   )
 }

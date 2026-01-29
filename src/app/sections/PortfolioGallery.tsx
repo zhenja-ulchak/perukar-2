@@ -55,7 +55,10 @@ export default function PortfolioMasonry({ content }: PortfolioProps) {
   return (
     // <Container sx={{ py: 10 }}>
 <>
-      <Typography variant="h4" align="center" mb={6}>
+      <Typography sx={{ fontSize: { xs: '3rem', sm: '3rem', md: '4rem', lg: '4rem', xl: '5rem' },
+          textAlign: 'center',
+          mt: { xs: 4, sm: 5, md: 6, lg: 8, xl: 10 },
+        mb: { xs: 6, sm: 8, md: 10, lg: 12, xl: 14 }}}>
         {content.title}
       </Typography>
 
