@@ -25,7 +25,9 @@ type FAQProps = {
 export default function FAQ({ content }: FAQProps) {
   return (
     <Container sx={{ py: 10 }} id="faq">
-      <Typography variant="h4" align="center" mb={6} sx={{ fontWeight: 700 }}>
+      <Typography  sx={{ fontWeight: 700,  fontSize: { xs: '3rem', sm: '3rem', md: '4rem', lg: '4rem', xl: '5rem' },
+          textAlign: 'center',
+        mb: { xs: 6, sm: 8, md: 10, lg: 12, xl: 14 } }}>
         {content.title}
       </Typography>
 
