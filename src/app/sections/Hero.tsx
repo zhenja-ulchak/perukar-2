@@ -104,7 +104,7 @@ export default function Hero({ content }: HeroProps) {
           }}
         >
           {/* Лівий блок */}
-          <Box
+          {/* <Box
             sx={{
               transform: animate ? 'translateX(0)' : 'translateX(-100%)',
               opacity: animate ? 1 : 0,
@@ -146,7 +146,7 @@ export default function Hero({ content }: HeroProps) {
           </Box>
 
           {/* Правий блок */}
-          <Box
+          {/* <Box
             sx={{
               transform: animate ? 'translateX(0)' : 'translateX(100%)',
               opacity: animate ? 1 : 0,
@@ -174,7 +174,7 @@ export default function Hero({ content }: HeroProps) {
               }}
               priority
             />
-          </Box>
+          </Box>  */}
         </Box>
       </Container>
     </Box>
